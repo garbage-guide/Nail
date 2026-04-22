@@ -6,82 +6,102 @@
     <title>𝑼𝒖 𝑵𝒏𝒂𝒊𝒍 計算機</title>
     <style>
         :root { --soft-pink: #F7B6D2; --light-pink: #FFF5F7; --bg: #FFFFFF; --text: #7A6A60; --accent: #D4A5A5; }
-        body { font-family: "Hiragino Sans", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
-        .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 30px; padding-bottom: 260px; }
+        body { font-family: "Hiragino Sans", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; line-height: 1.6; -webkit-user-select: none; }
+        .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 30px; padding-bottom: 280px; }
         .brand-header { text-align: center; margin-bottom: 25px; }
-        .brand-name { font-size: 26px; font-weight: bold; color: var(--soft-pink); }
+        .brand-name { font-size: 26px; font-weight: bold; color: var(--soft-pink); letter-spacing: 1px; margin-bottom: 5px; }
+        .sub-title { font-size: 12px; color: #C0C0C0; letter-spacing: 3px; text-transform: uppercase; }
         section { margin-bottom: 25px; border-bottom: 1px solid var(--light-pink); padding-bottom: 15px; }
-        h3 { font-size: 14px; color: var(--accent); margin-bottom: 12px; }
+        h3 { font-size: 14px; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; }
+        h3::before { content: "✦"; margin-right: 8px; font-size: 10px; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .btn-radio { border: 1px solid var(--light-pink); padding: 12px 8px; border-radius: 15px; text-align: center; cursor: pointer; font-size: 13px; background: var(--light-pink); transition: 0.3s; }
-        .btn-radio.active { background: var(--soft-pink); color: white; }
-        .item-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
-        .controls { display: flex; align-items: center; gap: 8px; }
-        .counter-input { width: 30px; border: none; text-align: center; color: var(--soft-pink); font-weight: bold; }
-        button.circle { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--soft-pink); background: white; color: var(--soft-pink); }
-        .footer { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 20px; box-shadow: 0 -10px 30px rgba(0,0,0,0.05); }
-        .total-box { font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 10px; color: var(--soft-pink); }
-        #preview-area { background: var(--light-pink); border-radius: 15px; padding: 12px; font-size: 13px; height: 90px; overflow-y: auto; margin-bottom: 15px; white-space: pre-wrap; }
-        .copy-btn { width: 100%; padding: 15px; background: var(--soft-pink); color: white; border: none; border-radius: 20px; font-weight: bold; }
+        .btn-radio { border: 1px solid var(--light-pink); padding: 15px 8px; border-radius: 15px; text-align: center; cursor: pointer; font-size: 13px; background: var(--light-pink); color: var(--text); transition: 0.2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .btn-radio.active { background: var(--soft-pink) !important; color: white !important; border-color: var(--soft-pink); box-shadow: 0 4px 10px rgba(247, 182, 210, 0.4); }
+        .item-row { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; }
+        .item-label { font-size: 14px; }
+        .controls { display: flex; align-items: center; gap: 12px; }
+        .counter-input { width: 35px; border: none; text-align: center; font-weight: bold; color: var(--soft-pink); background: none; font-size: 18px; }
+        button.circle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--soft-pink); background: white; color: var(--soft-pink); font-size: 20px; display: flex; align-items: center; justify-content: center; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .foot-service { display: flex; align-items: center; justify-content: center; gap: 10px; background: #fdfaf7; padding: 12px; border-radius: 12px; margin-top: 15px; border: 1px dashed var(--soft-pink); }
+        .footer { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); padding: 20px; box-shadow: 0 -10px 30px rgba(247, 182, 210, 0.15); z-index: 1000; }
+        .total-box { font-size: 24px; font-weight: bold; text-align: center; margin-bottom: 10px; color: var(--soft-pink); }
+        #preview-area { background: var(--light-pink); border-radius: 15px; padding: 12px; font-size: 13px; color: var(--text); margin-bottom: 15px; white-space: pre-wrap; height: 85px; overflow-y: auto; border: 1px solid #FFE4E9; }
+        .copy-btn { width: 100%; padding: 16px; background: var(--soft-pink); color: white; border: none; border-radius: 20px; font-size: 16px; font-weight: bold; box-shadow: 0 5px 15px rgba(247, 182, 210, 0.4); touch-action: manipulation; }
     </style>
 </head>
 <body>
 <div class="container">
-    <div class="brand-header"><div class="brand-name">𝑼𝒖 𝑵𝒏𝒂𝒊𝒍 𝞋𝞎</div></div>
+    <div class="brand-header">
+        <div class="brand-name">𝑼𝒖 𝑵𝒏𝒂𝒊𝒍 𝞋𝞎</div>
+        <div class="sub-title">Nail Design & Studio</div>
+    </div>
     <section>
-        <h3>款式底價</h3>
+        <h3>款式底價 / メニュー</h3>
         <div class="grid">
             <div class="btn-radio" onclick="setBase('透明建構', 300, this)">透明建構 $300</div>
             <div class="btn-radio" onclick="setBase('單色', 400, this)">單色 $400</div>
             <div class="btn-radio" onclick="setBase('跳色', 500, this)">跳色 $500</div>
-            <div class="btn-radio" onclick="setBase('精選系列', 600, this)">精選系列 $600</div>
-            <div class="btn-radio" onclick="setBase('不挑款', 600, this)">不挑款 $600</div>
-            <div class="btn-radio" onclick="setBase('造型報價', 700, this)">造型報價 $700</div>
+            <div class="btn-radio" onclick="setBase('特選貓眼/鑽/漸層', 600, this)">精選系列 $600</div>
+            <div class="btn-radio" onclick="setBase('不挑款造型', 600, this)">不挑款 $600</div>
+            <div class="btn-radio" onclick="setBase('現場報價造型', 700, this)">造型報價 $6-800</div>
         </div>
-        <div style="margin-top:15px; text-align:center;">
-            <input type="checkbox" id="foot-plus" onclick="calculate()"> <label for="foot-plus">改為足部服務 (+$100)</label>
+        <div class="foot-service">
+            <input type="checkbox" id="foot-plus" style="transform: scale(1.3);" onclick="calculate()"> 
+            <label for="foot-plus" style="font-size: 14px; color: var(--accent); margin-left: 5px;">🎀 改為足部服務 (+$100)</label>
         </div>
     </section>
-    <section id="ext-addons"><h3>延甲與補指</h3></section>
-    <section id="off-addons"><h3>卸甲服務</h3></section>
+    <section id="ext-addons"><h3>延甲與補指 / スカルプ</h3></section>
+    <section id="off-addons"><h3>卸甲服務 / オフ</h3></section>
 </div>
 <div class="footer">
-    <div class="total-box">合計：$<span id="total">0</span></div>
+    <div class="total-box">お会計：$<span id="total">0</span></div>
     <div id="preview-area">尚未選擇項目...</div>
     <button class="copy-btn" onclick="copyReceipt()">複製施作明細</button>
 </div>
 <script>
     let basePrice = 0, baseName = '';
-    const extData = [{ name: '單指延甲', price: 80 }, { name: '全手延甲', price: 500 }, { name: '補甲/指', price: 50 }];
-    const offData = [{ name: '本店卸續做', price: 100 }, { name: '他店卸續做', price: 200 }, { name: '本店卸不續', price: 200 }, { name: '他店卸不續', price: 200 }];
-    let extCounts = [0,0,0], offCounts = [0,0,0,0];
+    const extData = [{name:'單指延甲 $80', price:80}, {name:'全手延甲 $500', price:500}, {name:'補甲/指 $50', price:50}];
+    const offData = [{name:'本店卸甲續做 $100', price:100}, {name:'他店卸甲續做 $200', price:200}, {name:'本店卸不續做 $200', price:200}, {name:'他店卸不續做 $200', price:200}];
+    let extCounts = [0, 0, 0]; let offCounts = [0, 0, 0, 0];
     function createRows(data, containerId, prefix) {
         const container = document.getElementById(containerId);
         data.forEach((item, index) => {
             const row = document.createElement('div'); row.className = 'item-row';
-            row.innerHTML = `<span class="item-label">${item.name} $${item.price}</span><div class="controls"><button class="circle" onclick="updateCount('${prefix}', ${index}, -1)">-</button><input type="number" class="counter-input" id="${prefix}-count-${index}" value="0" readonly><button class="circle" onclick="updateCount('${prefix}', ${index}, 1)">+</button></div>`;
+            row.innerHTML = `<span class="item-label">${item.name}</span><div class="controls"><button class="circle" onclick="updateCount('${prefix}', ${index}, -1)">-</button><input type="number" class="counter-input" id="${prefix}-count-${index}" value="0" readonly><button class="circle" onclick="updateCount('${prefix}', ${index}, 1)">+</button></div>`;
             container.appendChild(row);
         });
     }
-    function setBase(name, price, el) {
+    window.setBase = function(name, price, el) {
         document.querySelectorAll('.btn-radio').forEach(b => b.classList.remove('active'));
         el.classList.add('active'); basePrice = price; baseName = name; calculate();
     }
-    function updateCount(prefix, index, delta) {
-        let arr = prefix === 'ext' ? extCounts : offCounts;
+    window.updateCount = function(prefix, index, delta) {
+        let arr = (prefix === 'ext') ? extCounts : offCounts;
         arr[index] = Math.max(0, arr[index] + delta);
         document.getElementById(`${prefix}-count-${index}`).value = arr[index];
         calculate();
     }
-    function calculate() {
+    window.calculate = function() {
         let isFoot = document.getElementById('foot-plus').checked;
         let total = basePrice + (basePrice > 0 && isFoot ? 100 : 0);
-        let text = `𝑼𝒖 𝑵𝒏𝒂𝒊𝒍 施作明細\n━━━━━━━━━━━━━━\n`;
+        let text = `𝑼𝒖 𝑵𝒏𝒂𝒊𝒍 𝞋𝞎 施作明細\n━━━━━━━━━━━━━━\n`;
         if (baseName) {
-            text += `項目：${baseName} $${basePrice}\n${isFoot ? '+ 足部加成 $100\n' : ''}`;
-            extData.forEach((item, i) => { if (extCounts[i] > 0) { text += `+ ${item.name} x${extCounts[i]}: $${item.price * extCounts[i]}\n`; total += item.price * extCounts[i]; } });
-            offData.forEach((item, i) => { if (offCounts[i] > 0) { text += `+ ${item.name} x${offCounts[i]}: $${item.price * offCounts[i]}\n`; total += item.price * offCounts[i]; } });
+            text += `項目：${baseName} $${basePrice}\n${isFoot ? '+ 足部服務加成 $100\n' : ''}`;
+            extData.forEach((item, i) => { if (extCounts[i] > 0) { text += `+ ${item.name.split(' ')[0]} x${extCounts[i]}: $${item.price * extCounts[i]}\n`; total += item.price * extCounts[i]; } });
+            offData.forEach((item, i) => { if (offCounts[i] > 0) { text += `+ ${item.name.split(' ')[0]} x${offCounts[i]}: $${item.price * offCounts[i]}\n`; total += item.price * offCounts[i]; } });
             text += `━━━━━━━━━━━━━━\n💰 合計總額：$${total}`;
         } else { text = "尚未選擇項目..."; }
         document.getElementById('total').innerText = total;
         document.getElementById('preview-area').innerText = text;
+    }
+    window.copyReceipt = function() {
+        const text = document.getElementById('preview-area').innerText;
+        if (!baseName || baseName === '尚未選擇項目...') { alert('請先選擇服務項目喔！'); return; }
+        const textArea = document.createElement("textarea"); textArea.value = text; document.body.appendChild(textArea); textArea.select();
+        try { document.execCommand('copy'); alert('明細已複製，快傳給客看吧！✨'); } catch (err) { alert('複製失敗，請手動選取文字'); }
+        document.body.removeChild(textArea);
+    }
+    createRows(extData, 'ext-addons', 'ext'); createRows(offData, 'off-addons', 'off');
+</script>
+</body>
+</html>
